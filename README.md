@@ -180,4 +180,3 @@ nepřepočítávalo.
 ## Další dokumentace
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – diagramy: tok dat a tok HTTP požadavku.
-- [docs/CODE_GUIDE.md](docs/CODE_GUIDE.md) – průvodce kódem po vrstvách (čím co je a proč).
