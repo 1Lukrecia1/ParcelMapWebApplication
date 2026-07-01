@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: parcels
+      POSTGRES_USER: parcels
+      POSTGRES_PASSWORD: parcels
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parcels -d parcels"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_DSN: "pgsql:host=db;port=5432;dbname=parcels"
+      DB_USER: parcels
+      DB_PASSWORD: parcels
+      # Used by scripts/import.sh (psql/ogr2ogr):
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: parcels
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/app
+
+volumes:
+  db-data:

@@ -1,0 +1,11 @@
+# Katastrální území okresu Jičín, která se importují do mapy.
+# Formát: kód;název   (kód = 6místný kód k.ú. z RÚIAN)
+#
+# Povinné minimum dle zadání: okresní město Jičín + alespoň 3 další k.ú.
+659541;Jičín
+776530;Valdice
+752096;Sobotka
+705128;Nová Paka
+#
+#758329;Heřmanice u Nové Paky
+#772526;Zboží u Nové Paky

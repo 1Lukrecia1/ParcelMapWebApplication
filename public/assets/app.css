@@ -1,0 +1,269 @@
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#map {
+    position: absolute;
+    inset: 0;
+}
+
+.panel {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 320px;
+    max-height: calc(100% - 2rem);
+    overflow-y: auto;
+    padding: 1.25rem 1.5rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    z-index: 1;
+}
+
+.panel h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: #1a365d;
+}
+
+.hint {
+    margin: 0;
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+#detail {
+    margin: 0.75rem 0 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    font-size: 0.9rem;
+}
+
+#detail dt {
+    color: #718096;
+}
+
+#detail dd {
+    margin: 0;
+    font-weight: 600;
+    color: #1a202c;
+}
+
+/* Legenda vlevo dole – stavy parcely */
+.legend {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    font-size: 0.85rem;
+    z-index: 1;
+}
+
+.legend__row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    line-height: 1.9;
+    color: #2d3748;
+}
+
+.swatch {
+    width: 20px;
+    height: 14px;
+    border-radius: 3px;
+    flex: 0 0 auto;
+}
+
+/* Musí odpovídat paint pravidlům v app.js */
+.swatch--parcel {
+    background: rgba(43, 108, 176, 0.1);
+    border: 1px solid #2b6cb0;
+}
+
+.swatch--hover {
+    background: rgba(246, 173, 85, 0.3);
+    border: 1px solid #dd6b20;
+}
+
+.swatch--selected {
+    background: rgba(221, 107, 32, 0.5);
+    border: 2px solid #c05621;
+}
+
+.swatch--marked {
+    background: rgba(56, 161, 105, 0.4);
+    border: 1px solid #2f855a;
+}
+
+/* Vyhledávání nahoře uprostřed */
+.search {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(360px, 70vw);
+    z-index: 2;
+}
+
+.search__input {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    outline: none;
+}
+
+.search__results {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0.3rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.search__results li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.search__results li:hover {
+    background: #ebf4ff;
+}
+
+.search__results li span {
+    color: #718096;
+    font-size: 0.82rem;
+}
+
+.search__empty {
+    color: #a0aec0;
+    cursor: default !important;
+}
+
+/* Tlačítka */
+.btn {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    background: #fff;
+    color: #2d3748;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #f7fafc;
+}
+
+.btn--active {
+    background: #38a169;
+    border-color: #38a169;
+    color: #fff;
+}
+
+.btn--ghost {
+    border-style: dashed;
+    color: #718096;
+}
+
+/* Sekce označených parcel */
+.marks {
+    margin-top: 1rem;
+    border-top: 1px solid #edf2f7;
+    padding-top: 0.9rem;
+}
+
+.marks__head {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.marks__list {
+    list-style: none;
+    margin: 0.7rem 0 0;
+    padding: 0;
+}
+
+.marks__empty {
+    color: #a0aec0;
+    font-size: 0.82rem;
+}
+
+.marks__item {
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.marks__go {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #c6f6d5;
+    background: #f0fff4;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.marks__go:hover {
+    background: #e6ffed;
+}
+
+.marks__go span {
+    color: #718096;
+    font-size: 0.8rem;
+}
+
+.marks__del {
+    width: 30px;
+    border: 1px solid #fed7d7;
+    background: #fff5f5;
+    color: #c53030;
+    border-radius: 7px;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.marks__del:hover {
+    background: #fed7d7;
+}
+
+/* Tooltip s parcelním číslem, sleduje kurzor */
+.tooltip {
+    position: absolute;
+    z-index: 2;
+    padding: 2px 7px;
+    background: rgba(26, 32, 44, 0.9);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 4px;
+    pointer-events: none;
+    white-space: nowrap;
+}

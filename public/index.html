@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Parcely – okres Jičín</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+    <div id="map"></div>
+
+    <div id="tooltip" class="tooltip" hidden></div>
+
+    <div id="search" class="search">
+        <input id="search-input" class="search__input" type="text"
+               placeholder="Hledat parcelu podle čísla…" autocomplete="off">
+        <ul id="search-results" class="search__results" hidden></ul>
+    </div>
+
+    <aside id="panel" class="panel">
+        <h1>Parcely – okres Jičín</h1>
+        <p class="hint">Najeď na parcelu pro číslo, klikni pro detail.</p>
+        <dl id="detail" hidden></dl>
+
+        <section class="marks">
+            <div class="marks__head">
+                <button id="mark-toggle" class="btn" type="button">Režim značení: vyp</button>
+                <button id="mark-clear" class="btn btn--ghost" type="button" hidden>Vyčistit</button>
+            </div>
+            <ul id="mark-list" class="marks__list"></ul>
+        </section>
+    </aside>
+
+    <div id="legend" class="legend">
+        <div class="legend__row">
+            <span class="swatch swatch--parcel"></span> Parcela
+        </div>
+        <div class="legend__row">
+            <span class="swatch swatch--hover"></span> Pod kurzorem
+        </div>
+        <div class="legend__row">
+            <span class="swatch swatch--selected"></span> Vybraná parcela
+        </div>
+        <div class="legend__row">
+            <span class="swatch swatch--marked"></span> Označená parcela
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="/assets/app.js"></script>
+</body>
+</html>
